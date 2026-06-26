@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration ystem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4e8e8;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .event-card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 70%;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 10);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 7px;
+            margin-top: 10px;
+            font-family: Verdana, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Event Registration System</h1>
+    <div style="margin-bottom: 25px; text-align:center;">
+        <a href="/my-registrations/" class="btn">
+            View Registrations
+        </a>
+    </div>
+    {% for event in events%}
+    <div class="event-card">
+        <h2>{{ event.title }}</h2>
+        <p>{{ event.description }}</p>
+        <!--<p>
+            <strong>Date:</strong>
+            {{ event.date }}
+        </p>-->
+        <!--<p>
+            <strong>Location:</strong>
+            {{ event.location }}
+        </p>-->
+        <a href="/event/{{event.id}}/" class="btn">View Details</a>
+        <!--<a href="/register/{{event.id}}/" class="btn">Register</a>-->
+    </div>
+    {% empty %}
+    <h2>No Events Available </h2>
+    {% endfor %}
+</body>
+
+</html>

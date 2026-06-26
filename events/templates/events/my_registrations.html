@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Registrations</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 1);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>My Registrations</h1>
+        {% for registration in registrations %}
+        <div class="card">
+            <h2>{{ registration.event.title }}</h2>
+            <p><strong>Name:</strong>{{ registration.name }}</p>
+            <p><strong>Email:</strong>{{ registration.email }}</p>
+            <P><strong>Date:</strong>{{ registration.event.date }}</P>
+            <p><strong>Location:</strong>{{ registration.event.location }}</p>
+            <a href="/cancel/{{ registration.id }}/" class="btn">Cancel Registration</a>
+        </div>
+        {% endfor %}
+        {% if not registrations %}
+        <p>You have no registrations.</p>
+        {% endif %}
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ event.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container {
+            width: 70%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 1);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>{{ event.title }}</h1>
+        <P>
+            <strong>Description:</strong><br>
+            {{ event.description }}
+        </P>
+        <p>
+            <strong>Date:</strong>
+            {{ event.date }}
+        </p>
+        <p>
+            <strong>Location:</strong>
+            {{ event.location }}
+        </p>
+        <a href="/register/{{event.id}}/" class="btn">
+            Register Now
+        </a>
+    </div>
+</body>
+
+</html>
